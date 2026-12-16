@@ -1,0 +1,208 @@
+{
+  "appTitle": "PhysVerse",
+  "tagline": "A Universe of Physics Learning",
+  "levels": [
+    {
+      "id": "100",
+      "title": "Level 100",
+      "courses": [
+        {
+          "id": "foundations-of-physics",
+          "title": "Foundations of Physics",
+          "symbol": "book",
+          "description": "Introduces measurement, vectors, motion, Newtonian mechanics, energy and elementary Python programming through physics applications.",
+          "modules": [
+            {
+              "number": 1,
+              "title": "How Physics Describe Things",
+              "file": "content/foundations-of-physics/module-1.md",
+              "summary": "Physical quantities, units, uncertainty, significant figures, vector algebra, one- and two-dimensional motion, projectile motion, circular motion and relative velocity."
+            },
+            {
+              "number": 2,
+              "title": "Newton's Laws of Motion and Energy",
+              "file": "content/foundations-of-physics/module-2.md",
+              "summary": "Newton’s laws, free-body diagrams, applications of forces and friction, work, kinetic energy, power, potential energy, conservative forces and energy diagrams."
+            },
+            {
+              "number": 3,
+              "title": "Python as Calculator",
+              "file": "content/foundations-of-physics/module-3.md",
+              "summary": "Python scripts, variables, arithmetic, strings, input, conditionals, loops, lists and functions, with elementary physics calculations."
+            }
+          ]
+        },
+        {
+          "id": "modern-physics",
+          "title": "Modern Physics",
+          "symbol": "wave",
+          "description": "Introduces special relativity, the quantum properties of radiation and matter, atomic structure and elementary wave mechanics.",
+          "modules": [
+            {
+              "number": 1,
+              "title": "Theory of Relativity",
+              "file": "content/modern-physics/module-1.md",
+              "summary": "Inertial frames, postulates of special relativity, Lorentz transformations, length contraction, time dilation, simultaneity, twin paradox and mass–energy relation."
+            },
+            {
+              "number": 2,
+              "title": "Particle Properties of Waves and Wave Properties of Particles",
+              "file": "content/modern-physics/module-2.md",
+              "summary": "Electromagnetic waves, blackbody radiation, Planck’s hypothesis, photoelectric effect, photons, de Broglie waves, probability, electron microscope and uncertainty principle."
+            },
+            {
+              "number": 3,
+              "title": "Atomic Structure and Quantum Mechanics",
+              "file": "content/modern-physics/module-3.md",
+              "summary": "Atomic energy levels and spectra, hydrogen atom, excitation, laser principles, wave functions, Schrödinger equations and the particle in a box."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "title": "Level 200",
+      "courses": [
+        {
+          "id": "essential-mathematics-for-physics",
+          "title": "Essential Mathematics for Physics",
+          "symbol": "book",
+          "description": "Develops the vector, matrix and calculus methods needed for undergraduate physics.",
+          "modules": [
+            {
+              "number": 1,
+              "title": "Concepts of Vector Algebra",
+              "file": "content/essential-mathematics-for-physics/module-1.md",
+              "summary": "Vector products, lines, planes, spheres, reciprocal vectors, vector spaces, bases, inner products, inequalities, linear operators and orthogonalisation."
+            },
+            {
+              "number": 2,
+              "title": "Matrices",
+              "file": "content/essential-mathematics-for-physics/module-2.md",
+              "summary": "Matrix algebra, inverse and rank, simultaneous equations, special matrices, eigenvalues and eigenvectors, similarity transformations and diagonalisation."
+            },
+            {
+              "number": 3,
+              "title": "Vector Calculus",
+              "file": "content/essential-mathematics-for-physics/module-3.md",
+              "summary": "Vector differentiation and integration, scalar and vector fields, gradient, divergence, curl, vector identities and curvilinear coordinates."
+            },
+            {
+              "number": 4,
+              "title": "Line, Surface and Volume Integrals",
+              "file": "content/essential-mathematics-for-physics/module-4.md",
+              "summary": "Line, surface and volume integrals, conservative fields and potentials, Green’s theorem, divergence theorem and Stokes’ theorem with physical applications."
+            }
+          ]
+        },
+        {
+          "id": "electromagnetic-theory",
+          "title": "Electromagnetic Theory",
+          "symbol": "magnet",
+          "description": "Develops electrostatics, magnetostatics, fields in matter and Maxwell’s equations using vector calculus.",
+          "modules": [
+            {
+              "number": 1,
+              "title": "Electrostatics",
+              "file": "content/electromagnetic-theory/module-1.md",
+              "summary": "Coulomb’s law, continuous charge distributions, Gauss’s law, electric potential, Poisson and Laplace equations, boundary conditions, energy and conductors."
+            },
+            {
+              "number": 2,
+              "title": "Magnetostatics",
+              "file": "content/electromagnetic-theory/module-2.md",
+              "summary": "Lorentz force, currents, Biot–Savart law, divergence of the magnetic field, Ampère’s law and its applications, magnetic vector potential and boundary conditions."
+            },
+            {
+              "number": 3,
+              "title": "Electric and Magnetic Fields in Matter",
+              "file": "content/electromagnetic-theory/module-3.md",
+              "summary": "Dielectrics, polarisation, bound charges, electric displacement, susceptibility and permittivity; magnetic materials, magnetisation, bound currents, magnetic field intensity and permeability."
+            },
+            {
+              "number": 4,
+              "title": "Maxwell's Equations",
+              "file": "content/electromagnetic-theory/module-4.md",
+              "summary": "Ohm’s law, emf, electromagnetic induction, Faraday’s law, displacement current, Maxwell’s equations in vacuum and matter, continuity equation and electromagnetic wave equations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "300",
+      "title": "Level 300",
+      "courses": [
+        {
+          "id": "thermal-statistical-physics",
+          "title": "Thermal and Statistical Physics",
+          "symbol": "thermometer",
+          "description": "This course introduces the fundamental principles of thermodynamics, including energy, entropy, heat engines and thermodynamic potentials, along with the basic concepts of classical and quantum statistical mechanics.",
+          "modules": [
+            {
+              "number": 1,
+              "title": "Energy in Thermal Physics and Second Law",
+              "file": "content/thermal-statistical-physics/module-1.md",
+              "summary": "Thermal equilibrium, ideal gas, equipartition of energy, heat and work, first law of thermodynamics, compression work, compression of ideal gas. Heat capacities at constant volume and constant pressure, latent heat and enthalpy. Two-state systems: microstate and macrostate, probability of a microstate, multiplicity, two-state paramagnet. Interacting systems: principle of equal a priori probability. Very large numbers, Stirling's approximation. Entropy and multiplicity, second law of thermodynamics, reversible and irreversible processes."
+            },
+            {
+              "number": 2,
+              "title": "Thermodynamics",
+              "file": "content/thermal-statistical-physics/module-2.md",
+              "summary": "Interactions: statistical definition of temperature, thermodynamic relation between entropy and heat, predicting heat capacities, measuring entropies, macroscopic view of entropy. Mechanical equilibrium and pressure, fundamental thermodynamic identity, diffusive equilibrium and chemical potential. Engines and refrigerators: heat engines, Carnot cycle, refrigerators. Free energy and chemical potential: Helmholtz and Gibbs free energies, free energy as available work, thermodynamic identities involving free energies. Free energy as a force toward equilibrium, extensive and intensive quantities, relation between Gibbs free energy and chemical potential."
+            },
+            {
+              "number": 3,
+              "title": "Basic Concepts of Statistical Mechanics",
+              "file": "content/thermal-statistical-physics/module-3.md",
+              "summary": "Boltzmann distribution: Boltzmann factor, partition function, average values. Maxwell speed distribution. Quantum statistics: Gibbs factor, bosons and fermions, Bose–Einstein and Fermi–Dirac distribution functions. Degenerate Fermi gases at zero temperature: density of states, Fermi energy."
+            }
+          ]
+        },
+        {
+          "id": "introduction-to-quantum-mechanics",
+          "title": "Introduction to Quantum Mechanics",
+          "symbol": "atom",
+          "description": "Introduces quantum behaviour, standard one-dimensional quantum systems and the mathematical formalism and interpretation of quantum mechanics.",
+          "modules": [
+            {
+              "number": 1,
+              "title": "Quantum Behavior",
+              "file": "content/introduction-to-quantum-mechanics/module-1.md",
+              "summary": "Double-slit experiments, interference, first principles of quantum mechanics, Schrödinger equation, statistical interpretation, probability, normalisation, momentum and uncertainty."
+            },
+            {
+              "number": 2,
+              "title": "The Time-Independent Schrödinger Equation",
+              "file": "content/introduction-to-quantum-mechanics/module-2.md",
+              "summary": "Stationary states, infinite square well, harmonic oscillator by the algebraic method, free particle and step potential."
+            },
+            {
+              "number": 3,
+              "title": "Vector Spaces",
+              "file": "content/introduction-to-quantum-mechanics/module-3.md",
+              "summary": "Complex vector spaces, inner products, Dirac notation, linear transformations, eigenvalues and eigenvectors, Hermitian transformations and functions as vectors."
+            },
+            {
+              "number": 4,
+              "title": "Hilbert Spaces and Interpretation",
+              "file": "content/introduction-to-quantum-mechanics/module-4.md",
+              "summary": "Operators, Hilbert space, states and observables, measurement, generalised statistical interpretation, generalised uncertainty principle and minimum uncertainty wave packet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "400",
+      "title": "Level 400",
+      "courses": []
+    },
+    {
+      "id": "500",
+      "title": "Level 500",
+      "courses": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhysVerse</title>
+<meta name="description" content="PhysVerse: A Universe of Physics Learning.">
+<meta name="theme-color" content="#3949ab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PhysVerse">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Apply saved theme and text size before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem('sn-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      var s = parseFloat(localStorage.getItem('sn-size'));
+      if (s >= 0.85 && s <= 1.4) document.documentElement.style.setProperty('--text-scale', s);
+    } catch (e) {}
+  })();
+</script>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/marked/marked.umd.js"></script>
+<script defer src="vendor/marked-katex-extension/index.umd.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="./" id="brand">
+    <img src="icons/icon-192.png" alt="" width="28" height="28">
+    <span id="brand-title">PhysVerse</span>
+  </a>
+  <div class="tools">
+    <button type="button" id="install-top" class="tool install" hidden>Install</button>
+    <button type="button" id="size-down" class="tool" aria-label="Smaller text">A&#8722;</button>
+    <button type="button" id="size-up" class="tool" aria-label="Larger text">A+</button>
+    <button type="button" id="theme" class="tool" aria-label="Change theme">Auto</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <p class="loading">Loading…</p>
+</main>
+<button type="button" id="to-top" class="to-top" aria-label="Back to top" hidden>&#8593;</button>
+<dialog id="ios-install" class="sheet" aria-labelledby="ios-install-title">
+  <h2 id="ios-install-title">Install on iPhone or iPad</h2>
+  <ol>
+    <li>Tap the <strong>Share</strong> button <span aria-hidden="true">(the square with an arrow pointing up)</span> in the browser bar.</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+    <li>Tap <strong>Add</strong>. PhysVerse appears on your home screen and works offline.</li>
+  </ol>
+  <form method="dialog"><button class="primary" type="submit">OK</button></form>
+</dialog>
+<noscript><p class="notice">This app needs JavaScript turned on.</p></noscript>
+</body>
+</html>
