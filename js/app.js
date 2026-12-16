@@ -62,7 +62,16 @@
   }
 
   function readyModules(course) {
-    return course.modules.filter(function (m) { return !m.comingSoon && m.file; });
+    return (course.modules || []).filter(function (m) { return !m.comingSoon && m.file; });
+  }
+
+  // A course opens only when it has at least one written module.
+  function isReady(course) {
+    return !course.comingSoon && readyModules(course).length > 0;
+  }
+
+  function levelClass(lv) {
+    return 'lv-' + String(lv.id).replace(/[^a-z0-9-]/gi, '');
   }
 
   function slugify(text, used) {
@@ -111,7 +120,18 @@
     wave: '<path d="M3 16c3-8 6-8 9 0s6 8 9 0 6-8 8 0"/>',
     magnet: '<path d="M8 5v11a8 8 0 0 0 16 0V5h-5v11a3 3 0 0 1-6 0V5z"/><path d="M8 9h5M19 9h5"/>',
     lens: '<path d="M16 4c4 4 4 20 0 24c-4-4-4-20 0-24z"/><path d="M3 16h26"/>',
-    book: '<path d="M5 6h9a3 3 0 0 1 3 3v17a2 2 0 0 0-2-2H5zM27 6h-7a3 3 0 0 0-3 3v17a2 2 0 0 1 2-2h8z"/>'
+    book: '<path d="M5 6h9a3 3 0 0 1 3 3v17a2 2 0 0 0-2-2H5zM27 6h-7a3 3 0 0 0-3 3v17a2 2 0 0 1 2-2h8z"/>',
+    vectors: '<path d="M6 26V6M6 26h20"/><path d="M6 26L22 10"/><path d="M15 10h7v7"/>',
+    incline: '<path d="M3 26h26L3 10z"/><path d="M11 13.5l6 3.6-2.6 4.3-6-3.6z"/>',
+    integral: '<path d="M20 5c-3-1-5 0-5.5 3L12.5 24c-.5 3-2.5 4-5.5 3"/><path d="M19 16h7M19 21h7"/>',
+    slits: '<path d="M5 4v9M5 15v2M5 19v9"/><path d="M11 10a7 7 0 0 1 0 12M15 7a11 11 0 0 1 0 18M19 4a15 15 0 0 1 0 24"/>',
+    pendulum: '<path d="M8 4h16"/><path d="M16 4l6 17"/><circle cx="23" cy="23.5" r="3"/><path d="M16 4v20" stroke-dasharray="2 3"/>',
+    packet: '<path d="M3 16h4c2 0 3-6 4.5-6s2 12 4.5 12 3-14 4.5-14 2 12 4 12 2-4 3.5-4h1"/>',
+    nucleus: '<circle cx="13" cy="13" r="4"/><circle cx="19.5" cy="13.5" r="4" fill="currentColor" stroke="none"/><circle cx="12.5" cy="19.5" r="4" fill="currentColor" stroke="none"/><circle cx="19" cy="20" r="4"/>',
+    sigma: '<path d="M23 7H9l8 9-8 9h14"/>',
+    orbital: '<ellipse cx="16" cy="9.5" rx="4.5" ry="6"/><ellipse cx="16" cy="22.5" rx="4.5" ry="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/>',
+    planet: '<circle cx="16" cy="16" r="6.5"/><ellipse cx="16" cy="16" rx="13" ry="4" transform="rotate(-20 16 16)"/><circle cx="6" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="26" cy="26" r="1" fill="currentColor" stroke="none"/>',
+    laser: '<rect x="3" y="12" width="11" height="8" rx="1.5"/><path d="M14 16h15"/><path d="M20 11l2 2M26 11l-2 2M20 21l2-2M26 21l-2-2"/>'
   };
 
   function symbol(name) {
@@ -119,12 +139,6 @@
     span.innerHTML = '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       (SYMBOLS[name] || SYMBOLS.atom) + '</svg>';
     return span;
-  }
-
-  function levelNumbers(list) {
-    var nums = list.map(function (lv) { return lv.title.replace(/^Level\s+/i, ''); });
-    if (nums.length === 1) return 'Level ' + nums[0];
-    return 'Levels ' + nums.slice(0, -1).join(', ') + ' and ' + nums[nums.length - 1];
   }
 
   function renderHome() {
@@ -163,13 +177,13 @@
       h('button', { type: 'button', className: 'primary', id: 'install-main', text: 'Install app' })
     ]));
 
-    var empty = [];
+    // Only finished courses are listed; a level with none is left out.
     catalog.levels.forEach(function (lv) {
-      var courses = lv.courses || [];
-      if (!courses.length) { empty.push(lv); return; }
+      var ready = (lv.courses || []).filter(isReady);
+      if (!ready.length) return;
       var list = h('ul', { className: 'cards' });
-      courses.forEach(function (c) {
-        var count = (c.modules || []).length;
+      ready.forEach(function (c) {
+        var count = readyModules(c).length;
         list.appendChild(h('li', {}, [
           h('a', { className: 'card course', href: courseLink(c) }, [
             h('div', { className: 'course-head' }, [
@@ -184,13 +198,10 @@
           ])
         ]));
       });
-      main.appendChild(h('section', { className: 'level-tile lv-' + String(lv.id).replace(/[^a-z0-9-]/gi, ''), 'aria-label': lv.title }, [
+      main.appendChild(h('section', { className: 'level-tile ' + levelClass(lv), 'aria-label': lv.title }, [
         h('h2', { text: lv.title }), list
       ]));
     });
-    if (empty.length) {
-      main.appendChild(h('p', { className: 'soon', text: levelNumbers(empty) + ': courses coming soon' }));
-    }
   }
 
   function renderCourse(found) {
@@ -203,8 +214,9 @@
       c.description ? h('p', { text: c.description }) : null
     ]));
     var list = h('ul', { className: 'cards' });
-    c.modules.forEach(function (m) {
+    (c.modules || []).forEach(function (m) {
       var ready = !m.comingSoon && m.file;
+      if (!ready) return; // unfinished modules are not listed
       var about = m.summary ? h('p', { text: m.summary })
         : (m.topics && m.topics.length) ? h('ul', { className: 'topics' }, m.topics.map(function (t) { return h('li', { text: t }); })) : null;
       var inner = [
@@ -233,14 +245,6 @@
       var parsed = parseFrontMatter(src);
       var article = h('article', { className: 'notes', id: 'notes' });
       article.innerHTML = renderMarkdown(parsed.body);
-
-      // The first H1 repeats the module title; subsequent H1s are section headings.
-      Array.prototype.forEach.call(article.querySelectorAll('h1'), function (hd) {
-        if (hd === article.firstElementChild) return;
-        var section = h('h2');
-        section.innerHTML = hd.innerHTML;
-        hd.parentNode.replaceChild(section, hd);
-      });
 
       // Scrollable wrappers for wide tables.
       Array.prototype.forEach.call(article.querySelectorAll('table'), function (t) {
@@ -350,6 +354,7 @@
   // ---------- install button ----------
 
   var installPrompt = null;
+  var workerReady = !('serviceWorker' in navigator);
   var ua = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -360,7 +365,8 @@
   }
 
   function refreshInstall() {
-    var canInstall = !isInstalled() && (installPrompt !== null || isIOS);
+    // Wait for the offline worker before offering Install, so Chrome installs the full app.
+    var canInstall = !isInstalled() && ((installPrompt !== null && workerReady) || isIOS);
     var banner = document.getElementById('install-banner');
     var top = document.getElementById('install-top');
     // The front page shows the large banner; other pages show the button in the top bar.
@@ -404,11 +410,19 @@
 
   // ---------- offline support ----------
 
-  function setupServiceWorker() {
+  var workerReg = null;
+
+  // Start the offline worker as soon as the page opens.
+  function registerWorker() {
     if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.register('sw.js').then(function () {
-      return navigator.serviceWorker.ready;
-    }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+    workerReg = navigator.serviceWorker.ready;
+    workerReg.then(function () { workerReady = true; refreshInstall(); });
+  }
+
+  function setupServiceWorker() {
+    if (!workerReg) return;
+    workerReg.then(function (reg) {
       // Ask the worker to save every module file in the catalog, so modules
       // added later are also available offline without editing sw.js.
       if (!catalog || !reg.active) return;
@@ -423,6 +437,7 @@
   // ---------- start ----------
 
   function start() {
+    registerWorker();
     setupTools();
     setupInstall();
     fetch('courses.json').then(function (res) {
@@ -436,11 +451,11 @@
 
       if (!courseId) return renderHome();
       var found = findCourse(courseId);
-      if (!found) return showError('That course was not found.');
+      if (!found || !isReady(found.course)) return showError('That course was not found.');
       if (!moduleNo) return renderCourse(found);
-      var m = found.course.modules.filter(function (x) { return String(x.number) === String(moduleNo); })[0];
+      var m = (found.course.modules || []).filter(function (x) { return String(x.number) === String(moduleNo); })[0];
       if (!m) return showError('That module was not found.');
-      if (m.comingSoon || !m.file) return showError(moduleName(m) + ' of ' + found.course.title + ' is coming soon.');
+      if (m.comingSoon || !m.file) return showError('That module was not found.');
       return renderModule(found, m);
     }).catch(function () {
       showError('The course list could not be loaded. Check your connection and try again.');

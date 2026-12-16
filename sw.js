@@ -1,6 +1,6 @@
 /* PhysVerse service worker: works offline after the first visit.
    Change VERSION whenever you change the app's files (not needed for module files). */
-const VERSION = 'v5';
+const VERSION = 'v7';
 const CACHE = 'study-notes-' + VERSION;
 
 const SHELL = [
@@ -48,14 +48,13 @@ const SHELL = [
 async function noteFiles() {
   try {
     const res = await fetch('courses.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('Course catalog unavailable');
     const data = await res.json();
     const files = [];
     (data.levels || []).forEach(lv => (lv.courses || []).forEach(c =>
       (c.modules || []).forEach(m => { if (m.file && !m.comingSoon) files.push(m.file); })));
     return files;
   } catch (e) {
-    throw e;
+    return [];
   }
 }
 
@@ -67,7 +66,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
-    await cache.addAll((await noteFiles()).filter(u => !SHELL.includes(u)).map(u => new Request(u, { cache: 'reload' })));
+    await cacheEach(cache, await noteFiles());
     await self.skipWaiting();
   })());
 });
@@ -115,7 +114,7 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(CACHE);
       try {
         const fresh = await fetch(req, { cache: 'no-cache' });
-        if (fresh.ok) await cache.put(req, fresh.clone());
+        if (fresh.ok) cache.put(req, fresh.clone());
         return fresh;
       } catch (e) {
         const cached = await cache.match(req, { ignoreSearch: true });
@@ -132,7 +131,7 @@ self.addEventListener('fetch', event => {
     const cached = await cache.match(req, { ignoreSearch: true });
     if (cached) return cached;
     const res = await fetch(req);
-    if (res.ok) await cache.put(req, res.clone());
+    if (res.ok) cache.put(req, res.clone());
     return res;
   })());
 });
