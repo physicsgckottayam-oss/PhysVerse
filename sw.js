@@ -1,6 +1,6 @@
 /* PhysVerse service worker: works offline after the first visit.
    Change VERSION whenever you change the app's files (not needed for module files). */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'study-notes-' + VERSION;
 
 const SHELL = [
