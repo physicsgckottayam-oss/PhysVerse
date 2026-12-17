@@ -2,7 +2,7 @@
   "name": "PhysVerse",
   "short_name": "PhysVerse",
   "description": "A Universe of Physics Learning",
-  "id": "./",
+  "id": "/PhysVerse/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
